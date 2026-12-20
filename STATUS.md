@@ -18,6 +18,7 @@ Updated: 2026-12-20
 - Sign-in UI with client-side form validation, password visibility control, remember-me control, and clear feedback that authentication is not connected yet.
 - Route placeholders for project library, create-video, storyboard, publishing queue, account settings, account creation, and password recovery.
 - Static screens are not connected to production APIs, persistence, authentication, rendering jobs, or Instagram publishing.
+- Knowmotion's separate `knowmotion` database now exists in the connected Atlas cluster with 14 empty application collections, design indexes, and strict shared metadata validators. Better Auth-owned collections are left for its adapter; field-specific validators and the app connection are still pending.
 
 ## Not built yet
 
@@ -29,8 +30,8 @@ Updated: 2026-12-20
 
 ## Next work
 
-1. Set up the Knowmotion Atlas project and cluster, then define its database user and network access before adding the app connection string locally.
-2. Configure Better Auth with the MongoDB adapter, decide email-verification and session-duration policy, and replace the sign-in placeholder response with real auth calls.
+1. Complete collection-specific MongoDB validators and connect the app using a least-privilege Atlas database user and an untracked local connection string.
+2. Configure Better Auth with the MongoDB adapter, decide email-verification and session-duration policy, and let the adapter create its auth collections.
 3. Add sign-out and password-recovery screens and connect all auth states to the API contract.
 4. Implement project listing and project creation against the OpenAPI contract, then build storyboard editing and conversational revisions.
 5. Add generation progress and video review/approval flows.
@@ -44,4 +45,5 @@ Updated: 2026-12-20
 - Dashboard home and sign-in were opened and visually checked in the browser. No dashboard integration or end-to-end tests have been run.
 - The development server is available at `http://localhost:3000` while this workspace session remains active.
 - Next.js requires Node.js 20.9 or newer; this workspace currently uses Node.js 22.16.0.
-- MongoDB Compass 1.54.1 is installed and launches on this Apple Silicon Mac running macOS 27.2.1. The older 1.49.0 install was replaced; no Knowmotion Atlas cluster or app connection has been configured yet.
+- MongoDB Compass 1.54.1 is installed and launches on this Apple Silicon Mac running macOS 27.2.1. The older 1.49.0 install was replaced; the app connection is not configured yet.
+- The `knowmotion` database bootstrap was applied through Compass and verified: 14 collections, 47 indexes total (including MongoDB's 14 `_id` indexes), strict common-field validators, and zero documents. Existing databases were left untouched.
