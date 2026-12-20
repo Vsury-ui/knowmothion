@@ -1,6 +1,6 @@
-# Knowmotion local video prototype
+# Knowmotion Studio
 
-A local Node + Remotion rendering pipeline for a vertical educational explainer. It deliberately has no dashboard, publishing, accounts or deployment. The prototype targets **60–90 seconds**, as requested for this demonstration; the V1 PRD's separate 60-second requirement remains unchanged.
+Knowmotion combines a Next.js creator dashboard and Better Auth backend with the original local Node + Remotion rendering prototype. Dashboard publishing and video generation are still being built. The legacy video prototype targets **60–90 seconds**; the dashboard V1 PRD's separate 60-second limit remains unchanged.
 
 ## Watch the sample
 
@@ -9,6 +9,12 @@ Open `output/sample.mp4` and `output/revision.mp4`. The sample was written local
 ## Setup
 
 Requires Node 22, npm, macOS for the offline voice, and Chrome. Run `npm install`. The renderer defaults to `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`; set `CHROME_PATH` if Chrome is elsewhere. On some systems Chrome or macOS speech synthesis needs permission to run outside an execution sandbox. Generated assets and `.env` are ignored by git.
+
+## Dashboard and authentication
+
+Run `npm run dev` to start the dashboard. Copy `.env.example` to the ignored `.env.local`, set `MONGODB_URI` to a database user's connection string restricted to the `knowmotion` database, keep `MONGODB_DB_NAME=knowmotion`, set `BETTER_AUTH_URL=http://localhost:3000`, and replace `BETTER_AUTH_SECRET` with at least 32 random characters. The sign-in and sign-up flows use Better Auth's MongoDB adapter at `/api/auth/*`; the dashboard session endpoint is `/api/v1/session`. Requests return a setup response until the required settings are present.
+
+Google sign-in appears disabled until both Google OAuth values are configured. Password-reset email remains unavailable until an email delivery provider is configured. Email verification is disabled for this initial local auth slice and should be revisited before a public launch. Never commit `.env`, `.env.local`, database connection strings or provider credentials.
 
 For live generation, copy `.env.example` to `.env` and set `GEMINI_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID_1`, and `ELEVENLABS_VOICE_ID_2` locally. Do not paste keys into chat or commit `.env`. Choose the second voice by setting `VOICE_CHOICE=2` in your shell; the default is voice 1. The two voice IDs must refer to English voices suitable for Indian English; this prototype cannot verify their accent. Model overrides are optional.
 

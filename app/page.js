@@ -1,7 +1,12 @@
 import Link from "next/link";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import AppShell from "./components/AppShell";
 import Icon from "./components/Icon";
 import ProjectCard from "./components/ProjectCard";
+import { getAuth, isAuthConfigured } from "../lib/auth.js";
+
+export const dynamic = "force-dynamic";
 
 const recent = [
   { title: "Photosynthesis basics", subject: "Life science", status: "Published", scenes: 3, duration: "36 sec", edited: "yesterday", art: "leaf" },
@@ -34,13 +39,18 @@ function WeeklySummary() {
   return <div className="week-dots">{days.map((item, index) => <div className="week-day" key={`${item.day}-${index}`}><span className={`week-check${item.done ? " done" : ""}`}>{item.done && <Icon name="check" size={13} />}</span><small>{item.day}</small></div>)}</div>;
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  if (!isAuthConfigured()) redirect("/sign-in?setup=missing");
+  const session = await getAuth().api.getSession({ headers: await headers() });
+  if (!session) redirect("/sign-in");
+  const userName = session.user.name || session.user.email.split("@")[0];
+
   return (
-    <AppShell active="Home">
+    <AppShell active="Home" userName={userName}>
       <div className="home-layout">
         <section className="home-content">
           <div className="welcome-row">
-            <div><div className="eyebrow">MONDAY · YOUR STUDIO</div><h1>Good morning, Asha<span className="title-period">.</span></h1><p className="welcome-subtitle">A clear idea can become a great lesson today.</p></div>
+            <div><div className="eyebrow">YOUR STUDIO</div><h1>Welcome, {userName}<span className="title-period">.</span></h1><p className="welcome-subtitle">A clear idea can become a great lesson today.</p></div>
             <Link href="/create" className="button button-primary"><Icon name="plus" size={17} /> Create a video</Link>
           </div>
 

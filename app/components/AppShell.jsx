@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BrandMark from "./BrandMark";
 import Icon from "./Icon";
+import SignOutButton from "./SignOutButton";
 
 const navigation = [
   { href: "/", label: "Home", icon: "home" },
@@ -9,7 +10,8 @@ const navigation = [
   { href: "/settings/accounts", label: "Settings", icon: "settings" },
 ];
 
-export default function AppShell({ children, active = "Home" }) {
+export default function AppShell({ children, active = "Home", userName = "Creator" }) {
+  const initials = userName.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "KM";
   return (
     <div className="studio-shell">
       <aside className="sidebar">
@@ -26,15 +28,15 @@ export default function AppShell({ children, active = "Home" }) {
         </nav>
         <div className="sidebar-spacer" />
         <div className="sidebar-profile">
-          <div className="avatar">AP</div>
-          <div className="profile-copy"><strong>Asha Patel</strong><span>Grade 7 Science</span></div>
-          <button className="icon-button profile-menu-button" aria-label="Account menu" title="Account menu"><Icon name="more" /></button>
+          <div className="avatar">{initials}</div>
+          <div className="profile-copy"><strong>{userName}</strong><span>Knowmotion creator</span></div>
+          <SignOutButton />
         </div>
       </aside>
       <main className="studio-main">
         <header className="mobile-topbar">
           <Link href="/" aria-label="Knowmotion home"><BrandMark /></Link>
-          <Link className="avatar avatar-small" href="/sign-in" aria-label="Sign in">AP</Link>
+          <SignOutButton />
         </header>
         {children}
       </main>

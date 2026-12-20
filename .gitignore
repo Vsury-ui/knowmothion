@@ -5,6 +5,8 @@ out/
 next-env.d.ts
 .env
 .env.*
+!.env.example
+.env 2.example
 public/generated/
 output/
 .DS_Store

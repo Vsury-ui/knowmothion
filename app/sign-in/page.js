@@ -7,6 +7,7 @@ function IdeaPath() {
 }
 
 export default function SignInPage() {
+  const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
   return (
     <main className="auth-page">
       <div className="auth-page-top"><Link href="/" aria-label="Knowmotion home"><BrandMark /></Link><span>Educator workspace</span></div>
@@ -16,7 +17,7 @@ export default function SignInPage() {
           <span className="eyebrow">YOUR LESSON STUDIO</span>
           <h1>Welcome back<span className="title-period">.</span></h1>
           <p className="auth-intro">Sign in to continue your lesson storyboards and publishing queue.</p>
-          <SignInForm />
+          <SignInForm googleEnabled={googleEnabled} />
           <p className="auth-signup">New to Knowmotion? <Link href="/sign-up">Create an account</Link></p>
         </section>
         <p className="auth-privacy"><span aria-hidden="true">⌑</span> Your lesson drafts and connected accounts stay private.</p>

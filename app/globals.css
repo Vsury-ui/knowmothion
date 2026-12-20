@@ -52,6 +52,12 @@ button { color: inherit; }
 .icon-button { display: inline-grid; width: 33px; height: 33px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 8px; color: var(--muted); background: transparent; cursor: pointer; }
 .icon-button:hover { background: var(--surface-soft); }
 .profile-menu-button { margin-left: auto; }
+.profile-menu { position: relative; margin-left: auto; }
+.profile-menu-popover { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 20; width: 230px; padding: 13px; border: 1px solid var(--border); border-radius: 10px; background: #fff; box-shadow: 0 12px 32px rgba(16, 40, 63, 0.14); }
+.profile-menu-popover p { margin: 0 0 11px; color: var(--ink); font-size: 12px; font-weight: 650; }
+.profile-menu-popover > div { display: flex; justify-content: flex-end; gap: 7px; }
+.profile-menu-popover .button { min-height: 31px; padding: 0 10px; font-size: 10px; }
+.profile-menu-error { display: block; margin-bottom: 9px; color: #9b3434; font-size: 10px; }
 .studio-main { min-height: 100vh; margin-left: 242px; padding: 41px 48px 56px; }
 .mobile-topbar { display: none; }
 .home-layout { display: grid; width: min(100%, 1320px); grid-template-columns: minmax(0, 1fr) 286px; gap: 26px; margin: 0 auto; }
@@ -63,6 +69,7 @@ button { color: inherit; }
 .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 9px; padding: 0 16px; border: 1px solid transparent; border-radius: 9px; font-size: 12px; font-weight: 650; cursor: pointer; }
 .button-primary { color: #fff; background: var(--blue); box-shadow: 0 4px 10px rgba(21, 103, 211, 0.13); }
 .button-primary:hover { background: #005cba; }
+.button:disabled { cursor: not-allowed; opacity: 0.58; }
 .button-secondary { border-color: var(--border); color: var(--ink); background: #fff; }
 .button-secondary:hover { background: var(--surface-soft); }
 .featured-card { overflow: hidden; padding: 20px 22px 18px; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: var(--shadow-soft); }

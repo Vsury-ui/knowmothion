@@ -14,18 +14,22 @@
     "check": "node scripts/check.mjs",
     "revise": "node scripts/revise.mjs",
     "editor": "node scripts/editor-server.mjs",
-    "test:storyboard": "node --test test/storyboard.test.mjs"
+    "test:storyboard": "node --test test/storyboard.test.mjs",
+    "test:auth": "node --test test/auth-config.test.mjs"
   },
   "dependencies": {
+    "@better-auth/mongo-adapter": "1.7.31",
     "@remotion/bundler": "4.0.547",
     "@remotion/renderer": "4.0.547",
+    "better-auth": "1.7.31",
     "dotenv": "16.6.1",
     "ffmpeg-static": "5.2.0",
     "ffprobe-static": "3.1.0",
+    "mongodb": "7.10.1",
     "next": "16.5.3",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "remotion": "4.0.547",
-    "zod": "3.25.76"
+    "zod": "4.6.7"
   }
 }
