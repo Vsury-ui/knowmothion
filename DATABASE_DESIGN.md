@@ -98,7 +98,7 @@ The following projection shows why changing the draft does not affect a queued v
 
 ## Lifecycle, migration and verification
 
-The initial empty Atlas database is provisioned by [`scripts/bootstrap-knowmotion.mongosh.js`](scripts/bootstrap-knowmotion.mongosh.js). It creates the application collections and planned indexes, plus strict validators for shared document metadata. Better Auth collections remain adapter-managed. Add and validate collection-specific field rules alongside the corresponding application models before writing application records.
+The initial empty Atlas database is provisioned by [`scripts/bootstrap-knowmotion.mongosh.js`](scripts/bootstrap-knowmotion.mongosh.js). It creates the application collections and planned indexes, plus strict validators for shared document metadata. It also creates empty Better Auth `user`, `session`, `account` and `verification` collection namespaces. Better Auth owns their document schema and indexes; the adapter adds its indexes when the auth instance starts. Add and validate collection-specific application field rules alongside their models before writing application records.
 
 Keep media private. Use separate service permissions for rendering and publication. Redact source text, prompts, cookies, credentials and signed links from logs. Keep tokens in a restricted secret store. Proposed defaults are ten minutes for OAuth state and 24 hours for completed replay records. Do not expire running operations or unresolved attempts. Confirm retention for drafts, published records, backups and audit history before launch.
 

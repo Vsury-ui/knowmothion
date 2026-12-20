@@ -1,6 +1,6 @@
 // Run this file from a local mongosh session connected to the intended Atlas cluster.
 // It creates only Knowmotion collections and indexes; it never drops data.
-// Better Auth collections are intentionally left to its MongoDB adapter.
+// Better Auth owns the auth document fields and indexes.
 
 const database = db.getSiblingDB("knowmotion");
 const appCollections = [
@@ -27,6 +27,10 @@ for (const name of appCollections) {
       validationAction: "error",
     });
   }
+}
+
+for (const name of ["user", "session", "account", "verification"]) {
+  if (!database.getCollectionNames().includes(name)) database.createCollection(name);
 }
 
 const indexes = [

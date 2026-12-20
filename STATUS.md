@@ -18,7 +18,7 @@ Updated: 2026-12-20
 - Sign-in UI with client-side form validation, password visibility control, remember-me control, and clear feedback that authentication is not connected yet.
 - Route placeholders for project library, create-video, storyboard, publishing queue, account settings, account creation, and password recovery.
 - Static screens are not connected to production APIs, persistence, authentication, rendering jobs, or Instagram publishing.
-- Knowmotion's separate `knowmotion` database now exists in the connected Atlas cluster with 14 empty application collections, design indexes, and strict shared metadata validators. Better Auth-owned collections are left for its adapter; field-specific validators and the app connection are still pending.
+- Knowmotion's separate `knowmotion` database now exists in the connected Atlas cluster with 14 empty application collections, four empty Better Auth collections, design indexes, and strict shared metadata validators. Better Auth field schema and indexes are still adapter-managed; field-specific app validators and the app connection are pending.
 
 ## Not built yet
 
@@ -46,4 +46,4 @@ Updated: 2026-12-20
 - The development server is available at `http://localhost:3000` while this workspace session remains active.
 - Next.js requires Node.js 20.9 or newer; this workspace currently uses Node.js 22.16.0.
 - MongoDB Compass 1.54.1 is installed and launches on this Apple Silicon Mac running macOS 27.2.1. The older 1.49.0 install was replaced; the app connection is not configured yet.
-- The `knowmotion` database bootstrap was applied through Compass and verified: 14 collections, 47 indexes total (including MongoDB's 14 `_id` indexes), strict common-field validators, and zero documents. Existing databases were left untouched.
+- The `knowmotion` database bootstrap was applied through Compass and verified: 14 application collections plus four empty Better Auth collections, 51 indexes total (including MongoDB's 18 `_id` indexes), strict common-field validators on application collections, and zero documents. The four Better Auth collections currently have only their default `_id` indexes; the adapter will add auth indexes. Existing databases were left untouched.
