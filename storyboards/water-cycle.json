@@ -1,0 +1,14 @@
+{
+  "title": "The water cycle",
+  "audience": "Curious learners",
+  "scenes": [
+    {"id":"intro","template":"cycle","heading":"Water is always moving","label":"A continuous cycle","narration":"The water in your glass may once have floated in a cloud. Water travels around Earth in a continuous cycle, powered mainly by the Sun."},
+    {"id":"evaporation","template":"evaporation","heading":"1. Evaporation","label":"Liquid → water vapour","narration":"First, sunlight warms oceans, lakes and rivers. Some liquid water escapes into the air as an invisible gas called water vapour. Plants release water vapour too."},
+    {"id":"condensation","template":"condensation","heading":"2. Condensation","label":"Water vapour → droplets","narration":"As moist air rises, it cools. Water vapour condenses onto tiny particles in the air, forming countless little droplets. Together, these droplets make clouds."},
+    {"id":"precipitation","template":"precipitation","heading":"3. Precipitation","label":"Rain, snow or hail","narration":"Inside clouds, droplets can collide and grow. When water drops or ice crystals become heavy enough, they fall as precipitation: rain, snow, sleet or hail."},
+    {"id":"collection","template":"collection","heading":"4. Collection","label":"Rivers, lakes and oceans","narration":"Water collects in rivers, lakes and oceans. Some flows over land into streams, while some soaks into the ground and becomes groundwater."},
+    {"id":"groundwater","template":"groundwater","heading":"Below the surface","label":"Infiltration → groundwater","narration":"Groundwater can move slowly through soil and rock, feeding springs and rivers, or returning to the ocean. Plants can also draw it up through their roots."},
+    {"id":"recap","template":"cycle","heading":"One connected system","label":"Evaporate → condense → fall → collect","narration":"Evaporation, condensation, precipitation and collection are connected, but water does not always follow the same route. It can be stored as ice or underground for a long time."},
+    {"id":"outro","template":"cycle","heading":"The cycle continues","label":"Same water. Many journeys.","narration":"Then the Sun warms surface water again, and the journey continues. The water cycle connects the sky, land, living things and oceans."}
+  ]
+}

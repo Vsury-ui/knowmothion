@@ -1,0 +1,5000 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Knowmotion Dashboard",
+    "version": "1.0.0-draft",
+    "description": "Draft contract for the Knowmotion creator dashboard. Dashboard resources use /api/v1; Better Auth endpoints use /api/auth and retain their library-owned response bodies. Passwords, cookies and reset tokens are never returned as dashboard resource data."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "paths": {
+    "/session": {
+      "get": {
+        "operationId": "session",
+        "summary": "Read signed-in creator",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Read signed-in creator",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                },
+                "example": {
+                  "userId": "u1",
+                  "displayName": "Asha"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/projects": {
+      "post": {
+        "operationId": "createProject",
+        "summary": "Create a project with version 1 and no draft",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Create a project with version 1 and no draft",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                },
+                "example": {
+                  "id": "p1",
+                  "title": "Rain",
+                  "brief": {
+                    "topic": "How rain forms",
+                    "audience": "Students",
+                    "tone": "Friendly",
+                    "seconds": 45
+                  },
+                  "version": 2,
+                  "updatedAt": "2027-01-10T03:30:00Z",
+                  "draftId": "r1"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewProject"
+              },
+              "example": {
+                "title": "Rain",
+                "brief": {
+                  "topic": "How rain forms",
+                  "audience": "Students",
+                  "tone": "Friendly",
+                  "seconds": 45
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "projects",
+        "summary": "List projects by recent activity",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List projects by recent activity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectPage"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "p1",
+                      "title": "Rain",
+                      "brief": {
+                        "topic": "How rain forms",
+                        "audience": "Students",
+                        "tone": "Friendly",
+                        "seconds": 45
+                      },
+                      "version": 2,
+                      "updatedAt": "2027-01-10T03:30:00Z",
+                      "draftId": "r1"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/projects/{projectId}": {
+      "get": {
+        "operationId": "project",
+        "summary": "Open a project",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Open a project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                },
+                "example": {
+                  "id": "p1",
+                  "title": "Rain",
+                  "brief": {
+                    "topic": "How rain forms",
+                    "audience": "Students",
+                    "tone": "Friendly",
+                    "seconds": 45
+                  },
+                  "version": 2,
+                  "updatedAt": "2027-01-10T03:30:00Z",
+                  "draftId": "r1"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateProject",
+        "summary": "Replace title and creative brief",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Replace title and creative brief",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                },
+                "example": {
+                  "id": "p1",
+                  "title": "Rain",
+                  "brief": {
+                    "topic": "How rain forms",
+                    "audience": "Students",
+                    "tone": "Friendly",
+                    "seconds": 45
+                  },
+                  "version": 2,
+                  "updatedAt": "2027-01-10T03:30:00Z",
+                  "draftId": "r1"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProject"
+              },
+              "example": {
+                "version": 2,
+                "title": "Rain explained",
+                "brief": {
+                  "topic": "How rain forms",
+                  "audience": "Students",
+                  "tone": "Friendly",
+                  "seconds": 45
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/ideas": {
+      "post": {
+        "operationId": "ideas",
+        "summary": "Suggest ideas using the saved brief",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Suggest ideas using the saved brief",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                },
+                "example": {
+                  "id": "j1",
+                  "projectId": "p1",
+                  "kind": "render",
+                  "status": "queued",
+                  "progress": 0,
+                  "stage": "Waiting",
+                  "videoId": "v1"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              },
+              "example": {
+                "version": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/storyboards": {
+      "post": {
+        "operationId": "generate",
+        "summary": "Generate a draft from the current brief",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Generate a draft from the current brief",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                },
+                "example": {
+                  "id": "j1",
+                  "projectId": "p1",
+                  "kind": "render",
+                  "status": "queued",
+                  "progress": 0,
+                  "stage": "Waiting",
+                  "videoId": "v1"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              },
+              "example": {
+                "version": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/revisions": {
+      "get": {
+        "operationId": "history",
+        "summary": "Browse draft history",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Browse draft history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevisionPage"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "r1",
+                      "projectId": "p1",
+                      "story": {
+                        "title": "Rain",
+                        "audience": "Students",
+                        "scenes": [
+                          {
+                            "id": "s1",
+                            "heading": "Evaporation",
+                            "narration": "Sunlight warms the ocean.",
+                            "label": "Water vapour",
+                            "visualDescription": "Arrows rise above the sea.",
+                            "template": "evaporation"
+                          },
+                          {
+                            "id": "s2",
+                            "heading": "Clouds",
+                            "narration": "Cooling air forms droplets.",
+                            "label": "Condensation",
+                            "visualDescription": "Droplets form a cloud.",
+                            "template": "condensation"
+                          },
+                          {
+                            "id": "s3",
+                            "heading": "Rain",
+                            "narration": "Larger drops fall as rain.",
+                            "label": "Precipitation",
+                            "visualDescription": "Rain falls from a cloud.",
+                            "template": "precipitation"
+                          }
+                        ]
+                      },
+                      "createdAt": "2027-01-10T03:30:00Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      },
+      "post": {
+        "operationId": "save",
+        "summary": "Save an edited or restored copy as a new draft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Save an edited or restored copy as a new draft",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Revision"
+                },
+                "example": {
+                  "id": "r1",
+                  "projectId": "p1",
+                  "story": {
+                    "title": "Rain",
+                    "audience": "Students",
+                    "scenes": [
+                      {
+                        "id": "s1",
+                        "heading": "Evaporation",
+                        "narration": "Sunlight warms the ocean.",
+                        "label": "Water vapour",
+                        "visualDescription": "Arrows rise above the sea.",
+                        "template": "evaporation"
+                      },
+                      {
+                        "id": "s2",
+                        "heading": "Clouds",
+                        "narration": "Cooling air forms droplets.",
+                        "label": "Condensation",
+                        "visualDescription": "Droplets form a cloud.",
+                        "template": "condensation"
+                      },
+                      {
+                        "id": "s3",
+                        "heading": "Rain",
+                        "narration": "Larger drops fall as rain.",
+                        "label": "Precipitation",
+                        "visualDescription": "Rain falls from a cloud.",
+                        "template": "precipitation"
+                      }
+                    ]
+                  },
+                  "createdAt": "2027-01-10T03:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Edit"
+              },
+              "example": {
+                "version": 2,
+                "story": {
+                  "title": "Rain",
+                  "audience": "Students",
+                  "scenes": [
+                    {
+                      "id": "s1",
+                      "heading": "Evaporation",
+                      "narration": "Sunlight warms the ocean.",
+                      "label": "Water vapour",
+                      "visualDescription": "Arrows rise above the sea.",
+                      "template": "evaporation"
+                    },
+                    {
+                      "id": "s2",
+                      "heading": "Clouds",
+                      "narration": "Cooling air forms droplets.",
+                      "label": "Condensation",
+                      "visualDescription": "Droplets form a cloud.",
+                      "template": "condensation"
+                    },
+                    {
+                      "id": "s3",
+                      "heading": "Rain",
+                      "narration": "Larger drops fall as rain.",
+                      "label": "Precipitation",
+                      "visualDescription": "Rain falls from a cloud.",
+                      "template": "precipitation"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/revisions/{revisionId}": {
+      "get": {
+        "operationId": "revision",
+        "summary": "Read a specific draft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read a specific draft",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Revision"
+                },
+                "example": {
+                  "id": "r1",
+                  "projectId": "p1",
+                  "story": {
+                    "title": "Rain",
+                    "audience": "Students",
+                    "scenes": [
+                      {
+                        "id": "s1",
+                        "heading": "Evaporation",
+                        "narration": "Sunlight warms the ocean.",
+                        "label": "Water vapour",
+                        "visualDescription": "Arrows rise above the sea.",
+                        "template": "evaporation"
+                      },
+                      {
+                        "id": "s2",
+                        "heading": "Clouds",
+                        "narration": "Cooling air forms droplets.",
+                        "label": "Condensation",
+                        "visualDescription": "Droplets form a cloud.",
+                        "template": "condensation"
+                      },
+                      {
+                        "id": "s3",
+                        "heading": "Rain",
+                        "narration": "Larger drops fall as rain.",
+                        "label": "Precipitation",
+                        "visualDescription": "Rain falls from a cloud.",
+                        "template": "precipitation"
+                      }
+                    ]
+                  },
+                  "createdAt": "2027-01-10T03:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/revisions/{revisionId}/changes": {
+      "post": {
+        "operationId": "change",
+        "summary": "Revise the current saved storyboard conversationally",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "revisionId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Revise the current saved storyboard conversationally",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                },
+                "example": {
+                  "id": "j1",
+                  "projectId": "p1",
+                  "kind": "render",
+                  "status": "queued",
+                  "progress": 0,
+                  "stage": "Waiting",
+                  "videoId": "v1"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestChange"
+              },
+              "example": {
+                "version": 2,
+                "instruction": "Simplify the second scene."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/voices": {
+      "get": {
+        "operationId": "voices",
+        "summary": "List enabled English voice choices",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List enabled English voice choices",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoicePage"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "voice1",
+                      "name": "Alice",
+                      "accent": "British English"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/videos": {
+      "post": {
+        "operationId": "render",
+        "summary": "Freeze the revision and start rendering",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Freeze the revision and start rendering",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                },
+                "example": {
+                  "id": "j1",
+                  "projectId": "p1",
+                  "kind": "render",
+                  "status": "queued",
+                  "progress": 0,
+                  "stage": "Waiting",
+                  "videoId": "v1"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Render"
+              },
+              "example": {
+                "revisionId": "r1",
+                "voiceId": "voice1"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs": {
+      "get": {
+        "operationId": "jobs",
+        "summary": "List generation activity",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          {
+            "in": "query",
+            "name": "projectId",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List generation activity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobPage"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "j1",
+                      "projectId": "p1",
+                      "kind": "render",
+                      "status": "queued",
+                      "progress": 0,
+                      "stage": "Waiting",
+                      "videoId": "v1"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/jobs/{jobId}": {
+      "get": {
+        "operationId": "job",
+        "summary": "Poll progress and result",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "jobId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Poll progress and result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                },
+                "example": {
+                  "id": "j1",
+                  "projectId": "p1",
+                  "kind": "render",
+                  "status": "queued",
+                  "progress": 0,
+                  "stage": "Waiting",
+                  "videoId": "v1"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/jobs/{jobId}/retry": {
+      "post": {
+        "operationId": "retryJob",
+        "summary": "Retry a definitely failed and retryable operation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "jobId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Retry a definitely failed and retryable operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                },
+                "example": {
+                  "id": "j1",
+                  "projectId": "p1",
+                  "kind": "render",
+                  "status": "queued",
+                  "progress": 0,
+                  "stage": "Waiting",
+                  "videoId": "v1"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/videos": {
+      "get": {
+        "operationId": "videos",
+        "summary": "List completed and in-progress versions",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          {
+            "in": "query",
+            "name": "projectId",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List completed and in-progress versions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoPage"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "v1",
+                      "projectId": "p1",
+                      "revisionId": "r1",
+                      "voiceId": "voice1",
+                      "status": "approved",
+                      "durationMs": 42300,
+                      "approvedAt": "2027-01-10T03:30:00Z",
+                      "updatedAt": "2027-01-10T03:30:00Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/videos/{videoId}": {
+      "get": {
+        "operationId": "video",
+        "summary": "Read an exact version",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "videoId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read an exact version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Video"
+                },
+                "example": {
+                  "id": "v1",
+                  "projectId": "p1",
+                  "revisionId": "r1",
+                  "voiceId": "voice1",
+                  "status": "approved",
+                  "durationMs": 42300,
+                  "approvedAt": "2027-01-10T03:30:00Z",
+                  "updatedAt": "2027-01-10T03:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/videos/{videoId}/media": {
+      "get": {
+        "operationId": "media",
+        "summary": "Issue temporary preview or download access",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "videoId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "mode",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "preview",
+                "download"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Issue temporary preview or download access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Media"
+                },
+                "example": {
+                  "url": "https://media.example.invalid/temporary",
+                  "expiresAt": "2027-01-10T03:35:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/videos/{videoId}/approve": {
+      "post": {
+        "operationId": "approve",
+        "summary": "Approve one ready version",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "videoId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Approve one ready version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Video"
+                },
+                "example": {
+                  "id": "v1",
+                  "projectId": "p1",
+                  "revisionId": "r1",
+                  "voiceId": "voice1",
+                  "status": "approved",
+                  "durationMs": 42300,
+                  "approvedAt": "2027-01-10T03:30:00Z",
+                  "updatedAt": "2027-01-10T03:30:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/videos/batch-approve-and-queue": {
+      "post": {
+        "operationId": "batch",
+        "summary": "Approve and allocate upcoming slots in input order",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Approve and allocate upcoming slots in input order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Results"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "videoId": "v1",
+                      "outcome": "queued",
+                      "postId": "q1"
+                    },
+                    {
+                      "videoId": "v2",
+                      "outcome": "rejected",
+                      "reason": "VIDEO_NOT_READY"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Batch"
+              },
+              "example": {
+                "videoIds": [
+                  "v1",
+                  "v2"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instagram": {
+      "get": {
+        "operationId": "connection",
+        "summary": "Read connection health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Read connection health",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                },
+                "example": {
+                  "status": "connected",
+                  "accountName": "example"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "disconnect",
+        "summary": "Disconnect and block pending dispatch",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Disconnect and block pending dispatch"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/instagram/connect": {
+      "post": {
+        "operationId": "connect",
+        "summary": "Begin Instagram authorization",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Begin Instagram authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connect"
+                },
+                "example": {
+                  "authorizationUrl": "https://auth.example.invalid/authorize"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/instagram/callback": {
+      "get": {
+        "operationId": "callback",
+        "summary": "Consume state and redirect to settings",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "state",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "code",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          },
+          {
+            "in": "query",
+            "name": "error",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Consume state and redirect to settings",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Fixed dashboard integration settings route"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/schedule": {
+      "get": {
+        "operationId": "schedule",
+        "summary": "Read the active schedule or return 404 if absent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Read the active schedule or return 404 if absent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schedule"
+                },
+                "example": {
+                  "version": 1,
+                  "enabled": true,
+                  "zone": "Asia/Kolkata",
+                  "localTime": "09:00",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      },
+      "put": {
+        "operationId": "setSchedule",
+        "summary": "Create with version zero or replace with current version",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Create with version zero or replace with current version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schedule"
+                },
+                "example": {
+                  "version": 1,
+                  "enabled": true,
+                  "zone": "Asia/Kolkata",
+                  "localTime": "09:00",
+                  "weekdays": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Schedule"
+              },
+              "example": {
+                "version": 1,
+                "enabled": true,
+                "zone": "Asia/Kolkata",
+                "localTime": "09:00",
+                "weekdays": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts": {
+      "post": {
+        "operationId": "enqueue",
+        "summary": "Reserve a future slot for an approved video",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Reserve a future slot for an approved video",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Post"
+                },
+                "example": {
+                  "id": "q1",
+                  "videoId": "v1",
+                  "version": 1,
+                  "scheduledAt": "2027-01-11T03:30:00Z",
+                  "status": "scheduled"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Queue"
+              },
+              "example": {
+                "videoId": "v1",
+                "scheduledAt": "2027-01-11T03:30:00Z"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "posts",
+        "summary": "Browse the publishing queue and history",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Browse the publishing queue and history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostPage"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "q1",
+                      "videoId": "v1",
+                      "version": 1,
+                      "scheduledAt": "2027-01-11T03:30:00Z",
+                      "status": "scheduled"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/posts/{postId}": {
+      "get": {
+        "operationId": "post",
+        "summary": "Inspect publication status",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "postId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inspect publication status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Post"
+                },
+                "example": {
+                  "id": "q1",
+                  "videoId": "v1",
+                  "version": 1,
+                  "scheduledAt": "2027-01-11T03:30:00Z",
+                  "status": "scheduled"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "move",
+        "summary": "Move a scheduled post to a free slot",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "postId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Move a scheduled post to a free slot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Post"
+                },
+                "example": {
+                  "id": "q1",
+                  "videoId": "v1",
+                  "version": 1,
+                  "scheduledAt": "2027-01-11T03:30:00Z",
+                  "status": "scheduled"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Move"
+              },
+              "example": {
+                "version": 1,
+                "scheduledAt": "2027-01-12T03:30:00Z"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{postId}/replace": {
+      "post": {
+        "operationId": "replace",
+        "summary": "Explicitly replace with another approved version",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "postId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Explicitly replace with another approved version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Post"
+                },
+                "example": {
+                  "id": "q1",
+                  "videoId": "v1",
+                  "version": 1,
+                  "scheduledAt": "2027-01-11T03:30:00Z",
+                  "status": "scheduled"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Replace"
+              },
+              "example": {
+                "version": 1,
+                "videoId": "v2"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{postId}/cancel": {
+      "post": {
+        "operationId": "cancel",
+        "summary": "Cancel a scheduled post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "postId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancel a scheduled post",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Post"
+                },
+                "example": {
+                  "id": "q1",
+                  "videoId": "v1",
+                  "version": 1,
+                  "scheduledAt": "2027-01-11T03:30:00Z",
+                  "status": "scheduled"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              },
+              "example": {
+                "version": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{postId}/retry": {
+      "post": {
+        "operationId": "retryPost",
+        "summary": "Schedule a definite failure for a new attempt",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "postId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Schedule a definite failure for a new attempt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Post"
+                },
+                "example": {
+                  "id": "q1",
+                  "videoId": "v1",
+                  "version": 1,
+                  "scheduledAt": "2027-01-11T03:30:00Z",
+                  "status": "scheduled"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Move"
+              },
+              "example": {
+                "version": 1,
+                "scheduledAt": "2027-01-12T03:30:00Z"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notifications": {
+      "get": {
+        "operationId": "notifications",
+        "summary": "List creator notifications",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List creator notifications",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoticePage"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "n1",
+                      "kind": "EMPTY_SLOT",
+                      "message": "No approved video was queued.",
+                      "createdAt": "2027-01-10T03:30:00Z",
+                      "read": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/notifications/{noticeId}/read": {
+      "post": {
+        "operationId": "markRead",
+        "summary": "Mark a notification read",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "noticeId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mark a notification read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notice"
+                },
+                "example": {
+                  "id": "n1",
+                  "kind": "EMPTY_SLOT",
+                  "message": "No approved video was queued.",
+                  "createdAt": "2027-01-10T03:30:00Z",
+                  "read": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        }
+      }
+    },
+    "/sign-in/email": {
+      "servers": [
+        {
+          "url": "/api/auth"
+        }
+      ],
+      "security": [],
+      "post": {
+        "operationId": "authEmailSignIn",
+        "summary": "Sign in with email and password",
+        "description": "Better Auth owns the response body. On success the browser receives the session cookie; then call GET /api/v1/session for the dashboard creator view.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailSignInRequest"
+              },
+              "example": {
+                "email": "asha@example.edu",
+                "password": "********",
+                "rememberMe": true,
+                "callbackURL": "/home"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed in; session cookie set.",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Secure, HttpOnly, SameSite=Lax km_session cookie; the raw token is never returned as an app-owned credential.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials; render a generic sign-in error."
+          },
+          "429": {
+            "description": "Rate limited; honor Retry-After when supplied."
+          }
+        }
+      }
+    },
+    "/sign-up/email": {
+      "servers": [
+        {
+          "url": "/api/auth"
+        }
+      ],
+      "security": [],
+      "post": {
+        "operationId": "authEmailSignUp",
+        "summary": "Create a creator account with email and password",
+        "description": "Registration and email-verification policy must be configured before enabling this route. Better Auth owns the response body.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailSignUpRequest"
+              },
+              "example": {
+                "name": "Asha Patel",
+                "email": "asha@example.edu",
+                "password": "********",
+                "callbackURL": "/home"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Account created; a session cookie is set only if the configured verification and auto-sign-in policy permits it.",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Secure, HttpOnly, SameSite=Lax km_session cookie; the raw token is never returned as an app-owned credential.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input or registration rejected by auth policy."
+          },
+          "429": {
+            "description": "Rate limited; honor Retry-After when supplied."
+          }
+        }
+      }
+    },
+    "/sign-in/social": {
+      "servers": [
+        {
+          "url": "/api/auth"
+        }
+      ],
+      "security": [],
+      "post": {
+        "operationId": "authGoogleSignIn",
+        "summary": "Start Google sign-in",
+        "description": "Google must be configured in Better Auth. The auth client consumes Better Auth’s authorization URL/redirect result, follows the provider flow, and returns through /api/auth/callback/google.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoogleSignInRequest"
+              },
+              "example": {
+                "provider": "google",
+                "callbackURL": "/home"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authorization handoff created by Better Auth; follow its returned redirect instruction."
+          },
+          "422": {
+            "description": "Google provider is unavailable or the request is invalid."
+          },
+          "429": {
+            "description": "Rate limited; honor Retry-After when supplied."
+          }
+        }
+      }
+    },
+    "/callback/google": {
+      "servers": [
+        {
+          "url": "/api/auth"
+        }
+      ],
+      "security": [],
+      "get": {
+        "operationId": "authGoogleCallback",
+        "summary": "Complete Google sign-in",
+        "description": "Provider callback is consumed by Better Auth. It establishes the session cookie and redirects only to an allowlisted same-origin route.",
+        "responses": {
+          "302": {
+            "description": "Google sign-in completed or returned a provider error; browser is redirected to the configured app route.",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Secure, HttpOnly, SameSite=Lax km_session cookie; the raw token is never returned as an app-owned credential.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Location": {
+                "description": "Allowlisted same-origin application route after provider callback.",
+                "schema": {
+                  "type": "string",
+                  "format": "uri-reference"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sign-out": {
+      "servers": [
+        {
+          "url": "/api/auth"
+        }
+      ],
+      "security": [],
+      "post": {
+        "operationId": "authSignOut",
+        "summary": "Sign out the current session",
+        "description": "Revoke only the current session, expire km_session, clear client-side creator state, and navigate to /sign-in. Saved project data is retained.",
+        "responses": {
+          "200": {
+            "description": "Current session revoked and cookie expired.",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Secure, HttpOnly, SameSite=Lax km_session cookie; the raw token is never returned as an app-owned credential.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/request-password-reset": {
+      "servers": [
+        {
+          "url": "/api/auth"
+        }
+      ],
+      "security": [],
+      "post": {
+        "operationId": "authRequestPasswordReset",
+        "summary": "Request a password reset email",
+        "description": "Use an allowlisted relative redirectTo. Return an indistinguishable acknowledgement for known and unknown email addresses.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetRequest"
+              },
+              "example": {
+                "email": "asha@example.edu",
+                "redirectTo": "/reset-password"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Request accepted without disclosing whether the address exists."
+          },
+          "422": {
+            "description": "Invalid email or redirect route."
+          },
+          "429": {
+            "description": "Rate limited; honor Retry-After when supplied."
+          }
+        }
+      }
+    },
+    "/reset-password": {
+      "servers": [
+        {
+          "url": "/api/auth"
+        }
+      ],
+      "security": [],
+      "post": {
+        "operationId": "authResetPassword",
+        "summary": "Set a new password using a reset token",
+        "description": "Consume a valid, unexpired, one-time reset token, update the password, revoke all active sessions, and require sign-in again.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetConfirmRequest"
+              },
+              "example": {
+                "newPassword": "********",
+                "token": "one-time-reset-token"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Password updated and existing sessions revoked."
+          },
+          "422": {
+            "description": "Password rejected or reset token invalid, expired, or already used."
+          },
+          "429": {
+            "description": "Rate limited; honor Retry-After when supplied."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable",
+          "requestId"
+        ],
+        "example": {
+          "code": "STALE_VERSION",
+          "message": "Reload the latest draft before saving.",
+          "retryable": false,
+          "requestId": "req1"
+        }
+      },
+      "Session": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "userId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "userId",
+          "displayName"
+        ],
+        "example": {
+          "userId": "u1",
+          "displayName": "Asha"
+        }
+      },
+      "Brief": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "tone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "topic",
+          "audience",
+          "tone",
+          "seconds"
+        ],
+        "example": {
+          "topic": "How rain forms",
+          "audience": "Students",
+          "tone": "Friendly",
+          "seconds": 45
+        }
+      },
+      "Project": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "brief": {
+            "$ref": "#/components/schemas/Brief"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "draftId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "brief",
+          "version",
+          "updatedAt"
+        ],
+        "example": {
+          "id": "p1",
+          "title": "Rain",
+          "brief": {
+            "topic": "How rain forms",
+            "audience": "Students",
+            "tone": "Friendly",
+            "seconds": 45
+          },
+          "version": 2,
+          "updatedAt": "2027-01-10T03:30:00Z",
+          "draftId": "r1"
+        }
+      },
+      "NewProject": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "brief": {
+            "$ref": "#/components/schemas/Brief"
+          }
+        },
+        "required": [
+          "title",
+          "brief"
+        ],
+        "example": {
+          "title": "Rain",
+          "brief": {
+            "topic": "How rain forms",
+            "audience": "Students",
+            "tone": "Friendly",
+            "seconds": 45
+          }
+        }
+      },
+      "UpdateProject": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "brief": {
+            "$ref": "#/components/schemas/Brief"
+          }
+        },
+        "required": [
+          "version",
+          "title",
+          "brief"
+        ],
+        "example": {
+          "version": 2,
+          "title": "Rain explained",
+          "brief": {
+            "topic": "How rain forms",
+            "audience": "Students",
+            "tone": "Friendly",
+            "seconds": 45
+          }
+        }
+      },
+      "Scene": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 65
+          },
+          "visualDescription": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "template": {
+            "type": "string",
+            "enum": [
+              "concept",
+              "cycle",
+              "evaporation",
+              "condensation",
+              "precipitation",
+              "collection",
+              "groundwater",
+              "flow",
+              "comparison",
+              "timeline",
+              "steps"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "heading",
+          "narration",
+          "label",
+          "visualDescription",
+          "template"
+        ],
+        "example": {
+          "id": "s1",
+          "heading": "Evaporation",
+          "narration": "Sunlight warms the ocean.",
+          "label": "Water vapour",
+          "visualDescription": "Arrows rise above the sea.",
+          "template": "evaporation"
+        }
+      },
+      "Story": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Scene"
+            },
+            "minItems": 3,
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "title",
+          "audience",
+          "scenes"
+        ],
+        "example": {
+          "title": "Rain",
+          "audience": "Students",
+          "scenes": [
+            {
+              "id": "s1",
+              "heading": "Evaporation",
+              "narration": "Sunlight warms the ocean.",
+              "label": "Water vapour",
+              "visualDescription": "Arrows rise above the sea.",
+              "template": "evaporation"
+            },
+            {
+              "id": "s2",
+              "heading": "Clouds",
+              "narration": "Cooling air forms droplets.",
+              "label": "Condensation",
+              "visualDescription": "Droplets form a cloud.",
+              "template": "condensation"
+            },
+            {
+              "id": "s3",
+              "heading": "Rain",
+              "narration": "Larger drops fall as rain.",
+              "label": "Precipitation",
+              "visualDescription": "Rain falls from a cloud.",
+              "template": "precipitation"
+            }
+          ]
+        }
+      },
+      "Revision": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "parentId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "story": {
+            "$ref": "#/components/schemas/Story"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "projectId",
+          "story",
+          "createdAt"
+        ],
+        "example": {
+          "id": "r1",
+          "projectId": "p1",
+          "story": {
+            "title": "Rain",
+            "audience": "Students",
+            "scenes": [
+              {
+                "id": "s1",
+                "heading": "Evaporation",
+                "narration": "Sunlight warms the ocean.",
+                "label": "Water vapour",
+                "visualDescription": "Arrows rise above the sea.",
+                "template": "evaporation"
+              },
+              {
+                "id": "s2",
+                "heading": "Clouds",
+                "narration": "Cooling air forms droplets.",
+                "label": "Condensation",
+                "visualDescription": "Droplets form a cloud.",
+                "template": "condensation"
+              },
+              {
+                "id": "s3",
+                "heading": "Rain",
+                "narration": "Larger drops fall as rain.",
+                "label": "Precipitation",
+                "visualDescription": "Rain falls from a cloud.",
+                "template": "precipitation"
+              }
+            ]
+          },
+          "createdAt": "2027-01-10T03:30:00Z"
+        }
+      },
+      "Version": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "example": {
+          "version": 2
+        }
+      },
+      "Edit": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "story": {
+            "$ref": "#/components/schemas/Story"
+          }
+        },
+        "required": [
+          "version",
+          "story"
+        ],
+        "example": {
+          "version": 2,
+          "story": {
+            "title": "Rain",
+            "audience": "Students",
+            "scenes": [
+              {
+                "id": "s1",
+                "heading": "Evaporation",
+                "narration": "Sunlight warms the ocean.",
+                "label": "Water vapour",
+                "visualDescription": "Arrows rise above the sea.",
+                "template": "evaporation"
+              },
+              {
+                "id": "s2",
+                "heading": "Clouds",
+                "narration": "Cooling air forms droplets.",
+                "label": "Condensation",
+                "visualDescription": "Droplets form a cloud.",
+                "template": "condensation"
+              },
+              {
+                "id": "s3",
+                "heading": "Rain",
+                "narration": "Larger drops fall as rain.",
+                "label": "Precipitation",
+                "visualDescription": "Rain falls from a cloud.",
+                "template": "precipitation"
+              }
+            ]
+          }
+        }
+      },
+      "RequestChange": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "instruction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "version",
+          "instruction"
+        ],
+        "example": {
+          "version": 2,
+          "instruction": "Simplify the second scene."
+        }
+      },
+      "Voice": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "accent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "accent"
+        ],
+        "example": {
+          "id": "voice1",
+          "name": "Alice",
+          "accent": "British English"
+        }
+      },
+      "Render": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revisionId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "voiceId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          }
+        },
+        "required": [
+          "revisionId",
+          "voiceId"
+        ],
+        "example": {
+          "revisionId": "r1",
+          "voiceId": "voice1"
+        }
+      },
+      "Job": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ideas",
+              "storyboard",
+              "revision",
+              "render"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed"
+            ]
+          },
+          "progress": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "ideas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "revisionId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "videoId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "error": {
+            "$ref": "#/components/schemas/Error"
+          }
+        },
+        "required": [
+          "id",
+          "projectId",
+          "kind",
+          "status",
+          "progress",
+          "stage"
+        ],
+        "example": {
+          "id": "j1",
+          "projectId": "p1",
+          "kind": "render",
+          "status": "queued",
+          "progress": 0,
+          "stage": "Waiting",
+          "videoId": "v1"
+        }
+      },
+      "Video": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "revisionId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "voiceId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "rendering",
+              "ready",
+              "approved",
+              "failed"
+            ]
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60000
+          },
+          "approvedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "projectId",
+          "revisionId",
+          "voiceId",
+          "status",
+          "updatedAt"
+        ],
+        "example": {
+          "id": "v1",
+          "projectId": "p1",
+          "revisionId": "r1",
+          "voiceId": "voice1",
+          "status": "approved",
+          "durationMs": 42300,
+          "approvedAt": "2027-01-10T03:30:00Z",
+          "updatedAt": "2027-01-10T03:30:00Z"
+        }
+      },
+      "Media": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "url",
+          "expiresAt"
+        ],
+        "example": {
+          "url": "https://media.example.invalid/temporary",
+          "expiresAt": "2027-01-10T03:35:00Z"
+        }
+      },
+      "Connect": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "authorizationUrl": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "authorizationUrl"
+        ],
+        "example": {
+          "authorizationUrl": "https://auth.example.invalid/authorize"
+        }
+      },
+      "Connection": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "connected",
+              "disconnected",
+              "expired",
+              "revoked"
+            ]
+          },
+          "accountName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "example": {
+          "status": "connected",
+          "accountName": "example"
+        }
+      },
+      "Schedule": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "localTime": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5,
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "weekdays": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 7
+          }
+        },
+        "required": [
+          "version",
+          "enabled",
+          "zone",
+          "localTime",
+          "weekdays"
+        ],
+        "example": {
+          "version": 1,
+          "enabled": true,
+          "zone": "Asia/Kolkata",
+          "localTime": "09:00",
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "Queue": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "videoId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "scheduledAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "videoId",
+          "scheduledAt"
+        ],
+        "example": {
+          "videoId": "v1",
+          "scheduledAt": "2027-01-11T03:30:00Z"
+        }
+      },
+      "Post": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "videoId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "scheduledAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "publishing",
+              "published",
+              "failed",
+              "cancelled",
+              "reconciliation_required"
+            ]
+          },
+          "error": {
+            "$ref": "#/components/schemas/Error"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "videoId",
+          "version",
+          "scheduledAt",
+          "status"
+        ],
+        "example": {
+          "id": "q1",
+          "videoId": "v1",
+          "version": 1,
+          "scheduledAt": "2027-01-11T03:30:00Z",
+          "status": "scheduled"
+        }
+      },
+      "Move": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "scheduledAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "version",
+          "scheduledAt"
+        ],
+        "example": {
+          "version": 1,
+          "scheduledAt": "2027-01-12T03:30:00Z"
+        }
+      },
+      "Replace": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "videoId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          }
+        },
+        "required": [
+          "version",
+          "videoId"
+        ],
+        "example": {
+          "version": 1,
+          "videoId": "v2"
+        }
+      },
+      "Batch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "videoIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "minItems": 1,
+            "maxItems": 50,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "videoIds"
+        ],
+        "example": {
+          "videoIds": [
+            "v1",
+            "v2"
+          ]
+        }
+      },
+      "Result": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "videoId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "approved_only",
+              "rejected"
+            ]
+          },
+          "postId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          }
+        },
+        "required": [
+          "videoId",
+          "outcome"
+        ],
+        "example": {
+          "videoId": "v1",
+          "outcome": "queued",
+          "postId": "q1"
+        }
+      },
+      "Results": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Result"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "example": {
+          "items": [
+            {
+              "videoId": "v1",
+              "outcome": "queued",
+              "postId": "q1"
+            },
+            {
+              "videoId": "v2",
+              "outcome": "rejected",
+              "reason": "VIDEO_NOT_READY"
+            }
+          ]
+        }
+      },
+      "Notice": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "resourceId": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "message",
+          "createdAt",
+          "read"
+        ],
+        "example": {
+          "id": "n1",
+          "kind": "EMPTY_SLOT",
+          "message": "No approved video was queued.",
+          "createdAt": "2027-01-10T03:30:00Z",
+          "read": false
+        }
+      },
+      "ProjectPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "example": {
+          "items": [
+            {
+              "id": "p1",
+              "title": "Rain",
+              "brief": {
+                "topic": "How rain forms",
+                "audience": "Students",
+                "tone": "Friendly",
+                "seconds": 45
+              },
+              "version": 2,
+              "updatedAt": "2027-01-10T03:30:00Z",
+              "draftId": "r1"
+            }
+          ]
+        }
+      },
+      "RevisionPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Revision"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "example": {
+          "items": [
+            {
+              "id": "r1",
+              "projectId": "p1",
+              "story": {
+                "title": "Rain",
+                "audience": "Students",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "heading": "Evaporation",
+                    "narration": "Sunlight warms the ocean.",
+                    "label": "Water vapour",
+                    "visualDescription": "Arrows rise above the sea.",
+                    "template": "evaporation"
+                  },
+                  {
+                    "id": "s2",
+                    "heading": "Clouds",
+                    "narration": "Cooling air forms droplets.",
+                    "label": "Condensation",
+                    "visualDescription": "Droplets form a cloud.",
+                    "template": "condensation"
+                  },
+                  {
+                    "id": "s3",
+                    "heading": "Rain",
+                    "narration": "Larger drops fall as rain.",
+                    "label": "Precipitation",
+                    "visualDescription": "Rain falls from a cloud.",
+                    "template": "precipitation"
+                  }
+                ]
+              },
+              "createdAt": "2027-01-10T03:30:00Z"
+            }
+          ]
+        }
+      },
+      "VoicePage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Voice"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "example": {
+          "items": [
+            {
+              "id": "voice1",
+              "name": "Alice",
+              "accent": "British English"
+            }
+          ]
+        }
+      },
+      "JobPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Job"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "example": {
+          "items": [
+            {
+              "id": "j1",
+              "projectId": "p1",
+              "kind": "render",
+              "status": "queued",
+              "progress": 0,
+              "stage": "Waiting",
+              "videoId": "v1"
+            }
+          ]
+        }
+      },
+      "VideoPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Video"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "example": {
+          "items": [
+            {
+              "id": "v1",
+              "projectId": "p1",
+              "revisionId": "r1",
+              "voiceId": "voice1",
+              "status": "approved",
+              "durationMs": 42300,
+              "approvedAt": "2027-01-10T03:30:00Z",
+              "updatedAt": "2027-01-10T03:30:00Z"
+            }
+          ]
+        }
+      },
+      "PostPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Post"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "example": {
+          "items": [
+            {
+              "id": "q1",
+              "videoId": "v1",
+              "version": 1,
+              "scheduledAt": "2027-01-11T03:30:00Z",
+              "status": "scheduled"
+            }
+          ]
+        }
+      },
+      "NoticePage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Notice"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "example": {
+          "items": [
+            {
+              "id": "n1",
+              "kind": "EMPTY_SLOT",
+              "message": "No approved video was queued.",
+              "createdAt": "2027-01-10T03:30:00Z",
+              "read": false
+            }
+          ]
+        }
+      },
+      "EmailSignInRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 320
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          },
+          "rememberMe": {
+            "type": "boolean",
+            "default": true
+          },
+          "callbackURL": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "Allowlisted same-origin relative application route."
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "EmailSignUpRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 320
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          },
+          "callbackURL": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "Allowlisted same-origin relative application route."
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "password"
+        ]
+      },
+      "GoogleSignInRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "google"
+            ]
+          },
+          "callbackURL": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "Allowlisted same-origin relative application route."
+          }
+        },
+        "required": [
+          "provider"
+        ]
+      },
+      "PasswordResetRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 320
+          },
+          "redirectTo": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "Allowlisted same-origin relative reset-password route."
+          }
+        },
+        "required": [
+          "email",
+          "redirectTo"
+        ]
+      },
+      "PasswordResetConfirmRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "newPassword": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "writeOnly": true
+          },
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "newPassword",
+          "token"
+        ]
+      }
+    },
+    "responses": {
+      "E400": {
+        "description": "INVALID_REQUEST",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "INVALID_REQUEST",
+              "message": "Invalid request.",
+              "retryable": false,
+              "requestId": "req1"
+            }
+          }
+        }
+      },
+      "E401": {
+        "description": "AUTH_REQUIRED",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "AUTH_REQUIRED",
+              "message": "Auth required.",
+              "retryable": false,
+              "requestId": "req1"
+            }
+          }
+        }
+      },
+      "E403": {
+        "description": "CSRF_FAILED",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "CSRF_FAILED",
+              "message": "Csrf failed.",
+              "retryable": false,
+              "requestId": "req1"
+            }
+          }
+        }
+      },
+      "E404": {
+        "description": "NOT_FOUND",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "NOT_FOUND",
+              "message": "Not found.",
+              "retryable": false,
+              "requestId": "req1"
+            }
+          }
+        }
+      },
+      "E409": {
+        "description": "STALE_VERSION",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "STALE_VERSION",
+              "message": "Stale version.",
+              "retryable": false,
+              "requestId": "req1"
+            }
+          }
+        }
+      },
+      "E422": {
+        "description": "INVALID_INPUT",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "INVALID_INPUT",
+              "message": "Invalid input.",
+              "retryable": false,
+              "requestId": "req1"
+            }
+          }
+        }
+      },
+      "E429": {
+        "description": "RATE_LIMITED",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "RATE_LIMITED",
+              "message": "Rate limited.",
+              "retryable": true,
+              "requestId": "req1"
+            }
+          }
+        }
+      },
+      "E500": {
+        "description": "INTERNAL_ERROR",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "INTERNAL_ERROR",
+              "message": "Internal error.",
+              "retryable": false,
+              "requestId": "req1"
+            }
+          }
+        }
+      },
+      "E503": {
+        "description": "UNAVAILABLE",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "UNAVAILABLE",
+              "message": "Unavailable.",
+              "retryable": true,
+              "requestId": "req1"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "km_session"
+      }
+    }
+  }
+}

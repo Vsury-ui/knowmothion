@@ -1,0 +1,48 @@
+{
+  "title": "The Journey of Water",
+  "audience": "Curious learners",
+  "scenes": [
+    {
+      "id": "scene-one",
+      "template": "cycle",
+      "heading": "The Endless Journey",
+      "label": "Water moves through a continuous cycle",
+      "narration": "Water is the lifeblood of our planet. It constantly moves in a continuous loop called the water cycle, changing forms as it travels across Earth."
+    },
+    {
+      "id": "scene-two",
+      "template": "evaporation",
+      "heading": "Rising Up",
+      "label": "Sunlight warms water into vapour",
+      "narration": "The journey begins when the sun heats water in oceans, lakes, and rivers. This warmth causes liquid water to turn into an invisible gas called water vapor, which rises into the sky."
+    },
+    {
+      "id": "scene-three",
+      "template": "condensation",
+      "heading": "Forming Clouds",
+      "label": "Cooling vapour forms tiny droplets",
+      "narration": "As moist air rises, it cools. Water vapor condenses onto tiny particles in the air, forming little liquid droplets. Many of these droplets gather together to form clouds."
+    },
+    {
+      "id": "scene-four",
+      "template": "precipitation",
+      "heading": "Falling Rain",
+      "label": "Rain, snow, sleet or hail",
+      "narration": "Inside clouds, droplets and ice crystals can grow. When they become heavy enough to fall, they return to Earth as precipitation: rain, snow, sleet, or hail."
+    },
+    {
+      "id": "scene-five",
+      "template": "collection",
+      "heading": "Gathering Together",
+      "label": "Water collects and flows downhill",
+      "narration": "Once water reaches the ground, some flows across the landscape. Gravity guides it into streams and rivers, and some eventually returns to lakes and oceans."
+    },
+    {
+      "id": "scene-six",
+      "template": "groundwater",
+      "heading": "Hidden Reserves",
+      "label": "Some water soaks into the ground",
+      "narration": "Not all water stays on the surface. Some soaks into the soil and becomes groundwater. Plants can draw up water through their roots, and groundwater can slowly feed springs and rivers."
+    }
+  ]
+}

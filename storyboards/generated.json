@@ -1,0 +1,48 @@
+{
+  "title": "The Journey of Water",
+  "audience": "Curious learners",
+  "scenes": [
+    {
+      "id": "scene-one",
+      "template": "cycle",
+      "heading": "The Endless Journey",
+      "label": "Water constantly moves around our planet in a continuous cycle.",
+      "narration": "Water is the lifeblood of our planet. It constantly moves in a continuous loop called the water cycle, changing forms as it travels across Earth."
+    },
+    {
+      "id": "scene-two",
+      "template": "evaporation",
+      "heading": "Rising Up",
+      "label": "Heat from the sun turns liquid water into invisible gas.",
+      "narration": "The journey begins when the sun heats water in oceans, lakes, and rivers. This warmth causes liquid water to turn into an invisible gas called water vapor, which rises into the sky."
+    },
+    {
+      "id": "scene-three",
+      "template": "condensation",
+      "heading": "Forming Clouds",
+      "label": "Water vapor cools down and turns back into tiny droplets.",
+      "narration": "As the warm vapor rises high into the atmosphere, it meets colder air. This causes the gas to cool down and condense back into tiny liquid droplets, gathering together to form fluffy clouds."
+    },
+    {
+      "id": "scene-four",
+      "template": "precipitation",
+      "heading": "Falling Rain",
+      "label": "Clouds get heavy and release water back to the ground.",
+      "narration": "When these droplets become too heavy for the air to hold them up, they fall back down to Earth. This precipitation can take the form of rain, snow, sleet, or hail depending on the temperature."
+    },
+    {
+      "id": "scene-five",
+      "template": "collection",
+      "heading": "Gathering Together",
+      "label": "Water collects in rivers, lakes, and vast oceans.",
+      "narration": "Once the water reaches the ground, it flows across the landscape. Gravity guides it into streams, rivers, and eventually back into the vast oceans, where the journey pauses briefly."
+    },
+    {
+      "id": "scene-six",
+      "template": "groundwater",
+      "heading": "Hidden Reserves",
+      "label": "Rainwater sinks deep underground to nourish roots.",
+      "narration": "Not all water stays on the surface. Much of it sinks deep into the soil, becoming groundwater that nourishes plant roots and keeps our subterranean aquifers fully replenished."
+    }
+  ]
+}
