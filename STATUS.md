@@ -2,6 +2,12 @@
 
 Updated: 2026-12-20
 
+## Branch policy
+
+- `main` is the stable branch and currently contains the published dashboard foundation.
+- `dev` is the active development branch. Future milestone changes and this status file will be committed and pushed to `dev`.
+- Changes reach `main` only when a milestone is reviewed and explicitly promoted.
+
 ## Built
 
 - Product requirements, dashboard system design, API design, OpenAPI contract, and database design drafts are present in this repository.
