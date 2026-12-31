@@ -22,12 +22,13 @@ Updated: 2026-12-20
 - Better Auth 1.7.31 with its MongoDB adapter is wired to the Next.js auth route. Email/password sign-in, sign-up, sign-out, server-side dashboard session checks, and `GET /api/v1/session` are implemented.
 - The Stitch-aligned sign-in and sign-up forms call the auth client. Google sign-in is shown disabled until OAuth credentials exist; password-reset email still needs a delivery provider.
 - Live Atlas auth validation passed: temporary account creation, sign-in, session lookup, sign-out, and rejection of the signed-out session. The temporary user and its related records were removed afterward.
+- The project library, title-prefix search, cursor pagination, creation and brief editing now use owner-scoped Atlas records. The home page lists the creator's three most recent projects.
+- Project APIs require a session. Mutations use origin and session-bound CSRF checks, idempotency keys, transactional writes, and version checks for edits.
 
 ## Not built yet
 
 - Google OAuth credentials and password-reset email delivery. Email verification is disabled for the initial local slice and needs a launch policy.
-- Persistent dashboard data, project CRUD, API clients, MongoDB integration, and owner-level authorization.
-- Projects library, create-video form, storyboard editor/revision history, video generation/review, approvals, and publishing queue UI behavior.
+- Persistent dashboard data beyond projects, storyboard editor and revision history, video generation/review, approvals, and publishing queue UI behavior.
 - Instagram connection, scheduling/dispatch workers, notifications, deployment setup, and operational monitoring.
 - Exact Space Grotesk and DM Sans font assets; current UI uses those font names with local system fallbacks so builds do not depend on a font network request.
 
@@ -35,7 +36,7 @@ Updated: 2026-12-20
 
 1. Decide email-verification and session-duration policy, configure Google OAuth and email delivery, and complete auth hardening.
 2. Complete collection-specific MongoDB validators and owner-level authorization.
-3. Implement project listing and project creation against the OpenAPI contract, then build storyboard editing and conversational revisions.
+3. Connect storyboard generation, editing, and conversational revisions to saved projects.
 4. Add generation progress and video review/approval flows.
 5. Implement Instagram connection, queue scheduling, safe retry/reconciliation, and account settings.
 6. Reconcile each slice with the Stitch screens and PRD, then choose deployment and retention settings.
@@ -47,7 +48,7 @@ Updated: 2026-12-20
 - Dashboard home and sign-in were opened and visually checked in the browser. No dashboard integration or end-to-end tests have been run.
 - The development server is available at `http://localhost:3000` while this workspace session remains active.
 - Next.js requires Node.js 20.9 or newer; this workspace currently uses Node.js 22.16.0.
-- MongoDB Compass 1.54.1 is installed and launches on this Apple Silicon Mac running macOS 27.2.1. The older 1.49.0 install was replaced; the app connection is not configured yet.
+- MongoDB Compass 1.54.1 is installed and launches on this Apple Silicon Mac running macOS 27.2.1. The older 1.49.0 install was replaced.
 - The `knowmotion` database bootstrap was applied through Compass and verified: 14 application collections plus four Better Auth collections, 56 indexes total after Better Auth startup (including 18 application `_id` indexes), strict common-field validators on application collections, and zero documents after live auth testing and cleanup. Existing databases were left untouched.
 - `npm run build`, `npm run test:auth`, and `npm run test:storyboard` passed. Live Atlas auth checks passed for sign-up, sign-in, session, sign-out, and session invalidation; temporary test records were cleaned up. A direct MongoDB ping also succeeded.
 - The Better Auth dependency install reported five npm advisories (two moderate, three high); review them before deployment.

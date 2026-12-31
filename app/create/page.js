@@ -1,5 +1,14 @@
-import PlannedPage from "../components/PlannedPage";
+import Link from "next/link";
+import AppShell from "../components/AppShell";
+import ProjectForm from "../components/ProjectForm";
+import { requireCreator, csrfFor } from "../../lib/creator.js";
 
-export default function CreateVideoPage() {
-  return <PlannedPage eyebrow="START WITH AN IDEA" title="Create a video" description="The new-project form will capture a topic, audience, tone, and target length before generating an editable storyboard." steps={["Describe the lesson topic or source", "Choose grade, tone, and a length up to 60 seconds", "Review the storyboard draft before video generation"]} />;
+export const dynamic = "force-dynamic";
+export default async function CreateVideoPage() {
+  const creator = await requireCreator();
+  return <AppShell active="Projects" userName={creator.user.name}><section className="library-page form-page">
+    <Link href="/projects" className="text-link">Back to projects</Link>
+    <div className="welcome-row"><div><div className="eyebrow">START WITH AN IDEA</div><h1>Create a project<span className="title-period">.</span></h1><p className="welcome-subtitle">Save a lesson brief for your next video.</p></div></div>
+    <ProjectForm csrf={csrfFor(creator)} />
+  </section></AppShell>;
 }

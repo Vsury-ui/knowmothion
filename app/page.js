@@ -3,16 +3,11 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import AppShell from "./components/AppShell";
 import Icon from "./components/Icon";
-import ProjectCard from "./components/ProjectCard";
+import ProjectListCard from "./components/ProjectListCard";
 import { getAuth, isAuthConfigured } from "../lib/auth.js";
+import { listProjects } from "../lib/projects.js";
 
 export const dynamic = "force-dynamic";
-
-const recent = [
-  { title: "Photosynthesis basics", subject: "Life science", status: "Published", scenes: 3, duration: "36 sec", edited: "yesterday", art: "leaf" },
-  { title: "Plate tectonics and faults", subject: "Earth science", status: "Draft", scenes: 5, duration: "50 sec", edited: "3 days ago", art: "tectonic" },
-  { title: "How vaccines train immunity", subject: "Life science", status: "Published", scenes: 4, duration: "44 sec", edited: "Dec 14", art: "cell" },
-];
 
 function WaterCycleArt() {
   return (
@@ -44,6 +39,7 @@ export default async function HomePage() {
   const session = await getAuth().api.getSession({ headers: await headers() });
   if (!session) redirect("/sign-in");
   const userName = session.user.name || session.user.email.split("@")[0];
+  const { items: recent } = await listProjects(session.user.id, { limit: 3 });
 
   return (
     <AppShell active="Home" userName={userName}>
@@ -65,7 +61,9 @@ export default async function HomePage() {
 
           <section className="recent-section">
             <div className="section-heading"><div><span className="eyebrow">KEEP THE IDEAS MOVING</span><h2>Recent projects</h2></div><Link className="text-link view-all" href="/projects">View all projects <Icon name="arrow" size={15} /></Link></div>
-            <div className="project-grid">{recent.map((project) => <ProjectCard key={project.title} {...project} />)}</div>
+            {recent.length
+              ? <div className="library-grid">{recent.map((project) => <ProjectListCard key={project.id} project={project} />)}</div>
+              : <div className="library-empty"><p>Your saved projects will appear here.</p><Link className="text-link" href="/create">Create your first project <Icon name="arrow" size={15} /></Link></div>}
           </section>
         </section>
 
