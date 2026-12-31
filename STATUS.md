@@ -24,6 +24,7 @@ Updated: 2026-12-20
 - Live Atlas auth validation passed: temporary account creation, sign-in, session lookup, sign-out, and rejection of the signed-out session. The temporary user and its related records were removed afterward.
 - The project library, title-prefix search, cursor pagination, creation and brief editing now use owner-scoped Atlas records. The home page lists the creator's three most recent projects.
 - Project APIs require a session. Mutations use origin and session-bound CSRF checks, idempotency keys, transactional writes, and version checks for edits.
+- Live project workflow checks passed against Atlas for creation, retry replay, search, detail, editing, stale-version rejection and CSRF rejection. A dedicated test creator and sample project remain available for manual review. Test credentials are stored in an ignored local file.
 
 ## Not built yet
 
@@ -45,7 +46,7 @@ Updated: 2026-12-20
 
 - `npm install --save-exact next@16.5.3` completed using registry access. npm reported six dependency advisories (two moderate and four high); review and resolve them before deployment.
 - `npm run build` completed successfully for the Next.js app and all scaffold routes.
-- Dashboard home and sign-in were opened and visually checked in the browser. No dashboard integration or end-to-end tests have been run.
+- Dashboard home and sign-in were opened and visually checked in the browser. The project workflow was checked over live HTTP, including the signed-in create page and its request token. Browser interaction with the project forms still needs manual review.
 - The development server is available at `http://localhost:3000` while this workspace session remains active.
 - Next.js requires Node.js 20.9 or newer; this workspace currently uses Node.js 22.16.0.
 - MongoDB Compass 1.54.1 is installed and launches on this Apple Silicon Mac running macOS 27.2.1. The older 1.49.0 install was replaced.
